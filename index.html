@@ -1,767 +1,714 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Mohamed Helmy — Press Start | Android &amp; Kotlin Multiplatform Engineer</title>
+    <title>Mohamed Helmy — Android &amp; Kotlin Multiplatform Engineer</title>
     <meta name="description"
-        content="Mohamed Helmy — Android &amp; Kotlin Multiplatform Engineer. Jetpack Compose, modular architecture, offline-first sync, and secure mobile systems. Insert coin to continue.">
-    
+        content="Mohamed Helmy — Android &amp; Kotlin Multiplatform engineer in Cairo building modular Android apps (30+ Gradle modules), offline-first KMP systems, and published open-source libraries.">
+    <link rel="canonical" href="https://helmy.is-a.dev/">
+
     <!-- OpenGraph / Social Cards -->
     <meta property="og:title" content="Mohamed Helmy — Android &amp; Kotlin Multiplatform Engineer">
-    <meta property="og:description" content="Android &amp; Kotlin Multiplatform engineer shipping cross-platform apps and libraries. Specialized in Jetpack Compose, modular architecture, offline-first sync, and secure mobile systems.">
+    <meta property="og:description"
+        content="Android &amp; Kotlin Multiplatform engineer shipping production fintech, offline-first POS/ERP systems, and published KMP libraries.">
     <meta property="og:image" content="https://helmy.is-a.dev/assets/profile.jpg">
     <meta property="og:url" content="https://helmy.is-a.dev/">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Mohamed Helmy — Android &amp; Kotlin Multiplatform Engineer">
-    <meta name="twitter:description" content="Android &amp; Kotlin Multiplatform engineer shipping cross-platform apps and libraries.">
+    <meta name="twitter:description"
+        content="Android &amp; Kotlin Multiplatform engineer shipping production apps and published KMP libraries.">
     <meta name="twitter:image" content="https://helmy.is-a.dev/assets/profile.jpg">
 
-    <link rel="icon"
-        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%95%B9%EF%B8%8F%3C/text%3E%3C/svg%3E">
+    <!-- MH Monogram Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d0d0f'/%3E%3Crect x='1' y='1' width='30' height='30' rx='7' fill='none' stroke='%2336363e' stroke-width='1.5'/%3E%3Ctext x='16' y='20.5' text-anchor='middle' font-family='system-ui,-apple-system,sans-serif' font-weight='600' font-size='12' fill='%23f2f2f0' letter-spacing='-0.4'%3EMH%3C/text%3E%3C/svg%3E">
 
-    <!-- Preload Critical Display Fonts to eliminate CLS and FOUT -->
-    <link rel="preload" href="assets/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="assets/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
+    <!-- Structured Data (Schema.org Person) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Mohamed Helmy",
+        "jobTitle": "Android & Kotlin Multiplatform Engineer",
+        "url": "https://helmy.is-a.dev/",
+        "email": "mailto:mohelmy.eng@gmail.com",
+        "image": "https://helmy.is-a.dev/assets/profile.jpg",
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Cairo",
+            "addressCountry": "EG"
+        },
+        "sameAs": [
+            "https://github.com/Helmy2",
+            "https://www.linkedin.com/in/mo-helmy"
+        ],
+        "knowsAbout": [
+            "Android",
+            "Kotlin",
+            "Kotlin Multiplatform",
+            "Jetpack Compose",
+            "Compose Multiplatform",
+            "Clean Architecture",
+            "Ktor",
+            "Google Tink",
+            "Offline-First Synchronization"
+        ]
+    }
+    </script>
+
+    <!-- Prevent Theme Flash Before First Paint (Default: Dark) -->
+    <script>
+        try {
+            if (localStorage.getItem('theme') === 'light') {
+                document.documentElement.classList.add('light');
+            }
+        } catch (e) {}
+    </script>
+
+    <!-- Preload Self-Hosted Fonts -->
+    <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
 
     <!-- Production Stylesheets -->
-    <link rel="stylesheet" href="css/tailwind.min.css?v=2.0">
-    <link rel="stylesheet" href="css/style.css?v=2.0">
+    <link rel="stylesheet" href="css/tailwind.min.css?v=4.0">
+    <link rel="stylesheet" href="css/style.css?v=4.0">
 </head>
 
-<body class="bg-background text-ink antialiased font-mono">
+<body class="bg-canvas text-ink antialiased">
 
-    <!-- ═══════════════════ CRT OVERLAYS ═══════════════════ -->
-    <div class="crt-vignette"></div>
-    <div class="crt-scanlines"></div>
-    <div class="crt-flicker"></div>
+    <a href="#main-content" class="skip-link">Skip to content</a>
 
-    <!-- ═══════════════════ NAV / HUD ═══════════════════ -->
-    <nav class="hud-bar w-full top-0 sticky z-50">
-        <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop h-16 md:h-20 flex items-center justify-between gap-4">
-
-            <!-- Logo -->
-            <a href="#hero" class="flex items-center gap-3 group flex-shrink-0">
-                <div class="pixel-corners-sm w-9 h-9 md:w-10 md:h-10 bg-primary/15 border-2 border-primary flex items-center justify-center text-xs font-pixel text-primary group-hover:bg-primary group-hover:text-background transition-colors">
-                    MH
-                </div>
-                <span class="hidden sm:inline font-pixel text-xs text-ink tracking-wide">HELMY.EXE</span>
+    <!-- ═══════════════════ MINIMAL TOP HEADER (56px) ═══════════════════ -->
+    <header class="top-nav">
+        <div class="max-w-container mx-auto h-full px-5 sm:px-6 flex items-center justify-between gap-4">
+            <a href="#hero" class="text-sm font-medium tracking-tight text-ink no-underline">
+                Mohamed Helmy
             </a>
 
-            <!-- Desktop links -->
-            <div class="desktop-nav hidden lg:flex gap-6 font-pixel text-[10px]">
-                <a href="#experience" class="nav-link text-ink-muted hover:text-secondary transition-colors">EXP</a>
-                <a href="#education" class="nav-link text-ink-muted hover:text-secondary transition-colors">EDU</a>
-                <a href="#projects" class="nav-link text-ink-muted hover:text-secondary transition-colors">PROJECTS</a>
-                <a href="#skills" class="nav-link text-ink-muted hover:text-secondary transition-colors">SKILLS</a>
-                <a href="#achievements" class="nav-link text-ink-muted hover:text-secondary transition-colors">TROPHIES</a>
-                <a href="#contact" class="nav-link text-ink-muted hover:text-secondary transition-colors">CONTACT</a>
-            </div>
+            <div class="flex items-center gap-5">
+                <nav class="desktop-nav hidden md:flex items-center gap-6" aria-label="Primary">
+                    <a href="#work" class="nav-link">Work</a>
+                    <a href="#projects" class="nav-link">Projects</a>
+                    <a href="#stack" class="nav-link">Stack</a>
+                    <a href="#about" class="nav-link">About</a>
+                    <a href="assets/Mohamed_Helmy_Resume.pdf" download class="nav-link">CV</a>
+                </nav>
 
-            <div class="flex items-center gap-3 md:gap-5">
-                <!-- Score HUD -->
-                <div class="hidden md:flex items-center gap-1.5 font-term text-lg text-tertiary" title="You've scrolled this many arcade points">
-                    <span class="text-[10px] font-pixel text-ink-muted">SCORE</span>
-                    <span id="score-value">000000</span>
+                <div class="flex items-center gap-1.5">
+                    <button id="theme-toggle" type="button" class="icon-btn" aria-label="Switch to light theme"
+                        aria-pressed="false" title="Toggle theme">
+                        <svg class="w-4 h-4 theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="4" />
+                            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                        </svg>
+                        <svg class="w-4 h-4 theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                        </svg>
+                    </button>
+
+                    <button id="hamburger-btn" type="button" class="icon-btn md:hidden" aria-label="Open navigation menu"
+                        aria-expanded="false" aria-controls="mobile-menu">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                            <path d="M4 7h16M4 12h16M4 17h16" />
+                        </svg>
+                    </button>
                 </div>
-                <a href="assets/Mohamed_Helmy_Resume.pdf" download
-                    class="hidden md:inline-flex btn-arcade pixel-corners-sm bg-primary text-background px-4 py-2 text-[10px] font-pixel">
-                    LOAD CV
-                </a>
-                <!-- Pause / hamburger -->
-                <button id="hamburger-btn" class="hamburger lg:hidden" aria-label="Open menu">
-                    <span></span><span></span><span></span>
-                </button>
             </div>
         </div>
 
-        <!-- Mobile menu -->
-        <div id="mobile-menu" class="mobile-menu font-pixel text-xs">
-            <a href="#experience">EXP // EXPERIENCE</a>
-            <a href="#education">EDU // EDUCATION</a>
-            <a href="#projects">LVL 03 // PROJECTS</a>
-            <a href="#skills">LVL 04 // SKILLS</a>
-            <a href="#achievements">BONUS // TROPHIES</a>
-            <a href="#contact">FINAL // CONTACT</a>
-            <a href="assets/Mohamed_Helmy_Resume.pdf" download class="!text-primary">LOAD CV ↓</a>
+        <!-- Mobile Drawer -->
+        <div id="mobile-menu" class="mobile-menu md:hidden" aria-label="Mobile navigation">
+            <div class="px-5 py-4 flex flex-col gap-1">
+                <a href="#work" class="px-3 py-2.5 rounded-md text-sm text-ink-muted hover:text-ink hover:bg-surface no-underline">Work</a>
+                <a href="#projects" class="px-3 py-2.5 rounded-md text-sm text-ink-muted hover:text-ink hover:bg-surface no-underline">Projects</a>
+                <a href="#stack" class="px-3 py-2.5 rounded-md text-sm text-ink-muted hover:text-ink hover:bg-surface no-underline">Stack</a>
+                <a href="#about" class="px-3 py-2.5 rounded-md text-sm text-ink-muted hover:text-ink hover:bg-surface no-underline">About</a>
+                <a href="#contact" class="px-3 py-2.5 rounded-md text-sm text-ink-muted hover:text-ink hover:bg-surface no-underline">Contact</a>
+                <div class="pt-3 mt-2 border-t border-hairline">
+                    <a href="assets/Mohamed_Helmy_Resume.pdf" download class="btn-primary w-full justify-center">Download CV</a>
+                </div>
+            </div>
         </div>
-    </nav>
-
-    <!-- Marquee ticker -->
-    <div class="marquee border-b border-line bg-surface-low">
-        <div class="marquee-track font-term text-lg text-secondary">
-            <span>★ AVAILABLE FOR CONTRACTS &nbsp;&nbsp;&nbsp; ★ CAIRO, EGYPT — REMOTE OK &nbsp;&nbsp;&nbsp; ★ ANDROID + KOTLIN MULTIPLATFORM &nbsp;&nbsp;&nbsp; ★ JETPACK COMPOSE &nbsp;&nbsp;&nbsp; ★ OFFLINE-FIRST SYNC &nbsp;&nbsp;&nbsp; ★ SECURE MOBILE SYSTEMS &nbsp;&nbsp;&nbsp;</span>
-            <span>★ AVAILABLE FOR CONTRACTS &nbsp;&nbsp;&nbsp; ★ CAIRO, EGYPT — REMOTE OK &nbsp;&nbsp;&nbsp; ★ ANDROID + KOTLIN MULTIPLATFORM &nbsp;&nbsp;&nbsp; ★ JETPACK COMPOSE &nbsp;&nbsp;&nbsp; ★ OFFLINE-FIRST SYNC &nbsp;&nbsp;&nbsp; ★ SECURE MOBILE SYSTEMS &nbsp;&nbsp;&nbsp;</span>
-        </div>
-    </div>
+    </header>
 
     <!-- ═══════════════════ MAIN CONTENT ═══════════════════ -->
-    <main class="relative z-10">
+    <main id="main-content" class="max-w-container mx-auto px-5 sm:px-6">
 
-        <!-- ──────────── HERO / ATTRACT MODE ──────────── -->
-        <section id="hero" class="hero-section relative overflow-hidden">
-            <div class="retro-grid" aria-hidden="true"></div>
-            <div class="max-w-container-max w-full mx-auto px-margin-mobile md:px-margin-desktop relative z-10 py-16 md:py-0">
-                <div class="grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-14 items-center">
+        <!-- ──────────── HUMAN EDITORIAL HERO ──────────── -->
+        <section id="hero" class="pt-10 md:pt-16 pb-16 md:pb-24">
+            <div class="grid grid-cols-1 md:grid-cols-[1fr_230px] gap-10 md:gap-12 items-start">
 
-                    <!-- Left: Text -->
-                    <div>
-                        <p class="blink font-pixel text-xs text-tertiary mb-6">◆ PRESS START ◆</p>
+                <!-- Left Column: First-Person Intro -->
+                <div>
+                    <h1 class="text-3xl sm:text-4xl md:text-[42px] font-semibold tracking-[-0.03em] leading-[1.13] text-ink mb-6">
+                        Hi, I'm Mohamed. I build Android &amp; KMP apps that
+                        <em class="font-serif italic font-normal text-ink">hold up in production.</em>
+                    </h1>
 
-                        <h1 class="glitch-text font-pixel text-[28px] leading-[1.6] sm:text-4xl sm:leading-[1.5] md:text-5xl md:leading-[1.4] text-ink"
-                            data-text="MOHAMED HELMY">MOHAMED HELMY</h1>
-
-                        <p class="font-term text-2xl md:text-3xl text-secondary mt-4">
-                            &gt; <span id="typed-text">ANDROID ENGINEER</span><span class="term-cursor">_</span>
+                    <div class="space-y-4 text-[15px] sm:text-base text-ink-muted leading-[1.7] max-w-[56ch] mb-8">
+                        <p>
+                            I'm an Android &amp; Kotlin Multiplatform engineer based in Cairo. Right now I'm at
+                            <span class="text-ink">Areeb Technology</span> working on
+                            <a href="https://play.google.com/store/apps/details?id=com.areeb.cadaa&hl=en" target="_blank"
+                                rel="noopener noreferrer" class="prose-link">Cadaa</a>
+                            and Boxooo, and teaching Java &amp; Kotlin architecture part-time to ~40 engineers at
+                            <span class="text-ink">NTI</span>.
                         </p>
-
-                        <p class="text-ink-muted text-base md:text-lg leading-relaxed mt-6 max-w-xl">
-                            Android &amp; Kotlin Multiplatform engineer shipping cross-platform apps and libraries.
-                            Specialized in <span class="text-ink font-medium">Jetpack Compose, modular architecture,
-                            offline-first sync, and secure mobile systems.</span> Currently one save-file into a
-                            career of shipping production Android + KMP apps.
+                        <p>
+                            Most of my work revolves around breaking large Android codebases into modular Gradle systems
+                            (30+ modules), offline-first synchronization, security with Google Tink, and maintaining
+                            open-source KMP tools like
+                            <a href="https://central.sonatype.com/artifact/io.github.helmy2/hijri-date-picker" target="_blank"
+                                rel="noopener noreferrer" class="prose-link">hijri-date-picker</a>.
                         </p>
-
-                        <div class="flex flex-wrap gap-4 mt-10">
-                            <a href="#projects" class="btn-arcade pixel-corners-sm bg-primary text-background px-7 py-3.5 font-pixel text-xs">
-                                ▶ START GAME
-                            </a>
-                            <a href="assets/Mohamed_Helmy_Resume.pdf" download
-                                class="btn-arcade-outline pixel-corners-sm px-7 py-3.5 font-pixel text-xs text-ink flex items-center gap-2">
-                                ⭳ CONTINUE
-                            </a>
-                        </div>
                     </div>
 
-                    <!-- Right: Character select card -->
-                    <div class="justify-self-center w-full max-w-[340px]">
-                        <div class="pixel-corners bg-surface border-2 border-line p-5 relative glow-primary">
-                            <p class="font-pixel text-[9px] text-tertiary text-center mb-4">— CHARACTER SELECT —</p>
-                            <div class="pixel-corners-sm mx-auto w-28 h-28 sm:w-32 sm:h-32 bg-surface-high border-2 border-secondary relative overflow-hidden group shadow-[0_0_20px_rgba(41,241,255,0.25)] aspect-square">
-                                <picture>
-                                    <source srcset="assets/profile.webp" type="image/webp">
-                                    <img src="assets/profile.jpg" alt="Mohamed Helmy" width="128" height="128" fetchpriority="high" class="w-full h-full object-cover object-[center_18%] transition-transform duration-300 group-hover:scale-105" />
-                                </picture>
-                                <div class="absolute inset-0 bg-gradient-to-t from-background/30 via-transparent to-transparent pointer-events-none"></div>
-                            </div>
-                            <p class="font-pixel text-xs text-ink text-center mt-4">MOHAMED HELMY</p>
-                            <p class="font-term text-lg text-ink-muted text-center mb-4">LV. 3 · ANDROID/KMP CLASS</p>
-
-                            <div class="space-y-2.5">
-                                <div class="stat-row">
-                                    <span class="font-pixel text-[8px] text-ink-muted">COMPOSE</span>
-                                    <div class="stat-bar"><div class="stat-fill bg-primary" style="width:95%"></div></div>
-                                </div>
-                                <div class="stat-row">
-                                    <span class="font-pixel text-[8px] text-ink-muted">KMP</span>
-                                    <div class="stat-bar"><div class="stat-fill bg-secondary" style="width:92%"></div></div>
-                                </div>
-                                <div class="stat-row">
-                                    <span class="font-pixel text-[8px] text-ink-muted">ARCHITECTURE</span>
-                                    <div class="stat-bar"><div class="stat-fill bg-tertiary" style="width:90%"></div></div>
-                                </div>
-                                <div class="stat-row">
-                                    <span class="font-pixel text-[8px] text-ink-muted">SECURITY</span>
-                                    <div class="stat-bar"><div class="stat-fill bg-xp" style="width:85%"></div></div>
-                                </div>
-                                <div class="stat-row">
-                                    <span class="font-pixel text-[8px] text-ink-muted">BACKEND</span>
-                                    <div class="stat-bar"><div class="stat-fill bg-primary" style="width:80%"></div></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- ──────────── LEVEL 01 — EXPERIENCE ──────────── -->
-        <section id="experience" class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pb-section-gap">
-            <div class="level-header reveal-item">
-                <p class="font-pixel text-xs text-tertiary mb-3">LEVEL 01</p>
-                <h2 class="font-pixel text-2xl md:text-4xl text-ink leading-relaxed">QUEST LOG // EXPERIENCE</h2>
-                <p class="text-ink-muted text-base mt-4 max-w-2xl">Every job is a quest. Here's the XP earned along the way.</p>
-            </div>
-
-            <div class="space-y-10 mt-14">
-
-                <!-- Quest 1 -->
-                <div class="pixel-corners bg-surface border-2 border-line p-6 md:p-8 reveal-item glow-primary">
-                    <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
-                        <div>
-                            <span class="quest-tag bg-primary/15 text-primary border border-primary">MAIN QUEST · ACTIVE</span>
-                            <h3 class="font-pixel text-base md:text-lg text-ink mt-3">AREEB TECHNOLOGY</h3>
-                            <p class="text-ink-muted text-base mt-1">Android Software Engineer</p>
-                        </div>
-                        <span class="font-term text-2xl text-secondary">07/2025 → NOW</span>
-                    </div>
-                    <ul class="space-y-2.5 text-base text-ink-muted leading-relaxed mb-6">
-                        <li>▸ Architected and delivered core production flows for Cadaa (a CMA-licensed Saudi investment platform) and Boxooo (food &amp; lifestyle platform)—including regulatory KYC verification, biometric authentication, onboarding, push notifications, and full RTL/Arabic localization.</li>
-                        <li>▸ Spearheaded the proof-of-concept and technical migration blueprint for KMP shared business logic under Clean Architecture, enabling cross-functional feature teams to share validation and networking layers across platforms.</li>
-                        <li>▸ Decomposed a monolithic codebase into 30+ independent Gradle modules, cutting clean build times by 30% and virtually eliminating cross-team merge bottlenecks across parallel feature branches.</li>
-                        <li>▸ Standardized multi-module dependency governance using Gradle Version Catalogs, adopted Navigation 3 for type-safe routing, and optimized Gradle build caching to cut incremental compile times by an additional 15%.</li>
-                        <li>▸ Strengthened app security and compliance by replacing legacy NDK/JNI cryptography with Google Tink and redesigning encrypted DataStore architecture.</li>
-                        <li>▸ Reduced JSON serialization overhead and client response latency by 20% by migrating the networking layer from Retrofit/Gson to Ktor with Kotlinx Serialization and connection pooling.</li>
-                    </ul>
-                    <div class="flex flex-wrap gap-2 mb-5">
-                        <span class="xp-chip">-30% BUILD TIME</span>
-                        <span class="xp-chip">-15% BUILD TIME (P2)</span>
-                        <span class="xp-chip">-20% API LATENCY</span>
-                        <span class="xp-chip">30+ MODULES SHIPPED</span>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="tech-tag">Kotlin Multiplatform</span>
-                        <span class="tech-tag">Jetpack Compose</span>
-                        <span class="tech-tag">Ktor</span>
-                        <span class="tech-tag">Google Tink</span>
-                        <span class="tech-tag">Navigation 3</span>
-                        <span class="tech-tag">Gradle Version Catalogs</span>
-                    </div>
-                </div>
-
-                <!-- Quest 2 -->
-                <div class="pixel-corners bg-surface border-2 border-line p-6 md:p-8 reveal-item glow-primary">
-                    <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
-                        <div>
-                            <span class="quest-tag bg-tertiary/15 text-tertiary border border-tertiary">CO-OP QUEST · ACTIVE</span>
-                            <h3 class="font-pixel text-base md:text-lg text-ink mt-3">NATIONAL TELECOMMUNICATION INSTITUTE (NTI)</h3>
-                            <p class="text-ink-muted text-base mt-1">Software Engineering Instructor (Part-Time) · HireReady Initiative &amp; Bank Misr Program</p>
-                        </div>
-                        <span class="font-term text-2xl text-secondary">10/2026 → NOW</span>
-                    </div>
-                    <ul class="space-y-2.5 text-base text-ink-muted leading-relaxed mb-6">
-                        <li>▸ Instructing ~40 software engineers across two national workforce development programs at NTI — Enterprise Java (HireReady Initiative) and Kotlin backend engineering (Bank Misr Program).</li>
-                        <li>▸ <strong>HireReady Initiative (Enterprise Java Track):</strong> Instructing on Core &amp; Enterprise Java, OOP modeling, SOLID design principles, and enterprise design patterns.</li>
-                        <li>▸ <strong>Bank Misr Program (Backend Engineering with Java, Kotlin &amp; Modern Architectures):</strong> Delivered a comprehensive curriculum covering Clean Architecture, SOLID principles, 16+ GoF design patterns, and modern Kotlin with Coroutines and Flow.</li>
-                    </ul>
-                    <div class="flex flex-wrap gap-2 mb-5">
-                        <span class="xp-chip">ENTERPRISE JAVA</span>
-                        <span class="xp-chip">OOP &amp; SOLID</span>
-                        <span class="xp-chip">16+ GOF PATTERNS</span>
-                        <span class="xp-chip">KOTLIN COROUTINES</span>
-                        <span class="xp-chip">CLEAN ARCHITECTURE</span>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="tech-tag">Java</span>
-                        <span class="tech-tag">Kotlin</span>
-                        <span class="tech-tag">OOP</span>
-                        <span class="tech-tag">Design Patterns</span>
-                        <span class="tech-tag">Clean Architecture</span>
-                        <span class="tech-tag">Coroutines</span>
-                    </div>
-                </div>
-
-                <!-- Quest 3 -->
-                <div class="pixel-corners bg-surface border-2 border-line p-6 md:p-8 reveal-item glow-primary">
-                    <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
-                        <div>
-                            <span class="quest-tag bg-secondary/15 text-secondary border border-secondary">SIDE QUEST · COMPLETE</span>
-                            <h3 class="font-pixel text-base md:text-lg text-ink mt-3">FREELANCE — POS &amp; ERP PLATFORM</h3>
-                            <p class="text-ink-muted text-base mt-1">Kotlin Multiplatform Engineer</p>
-                        </div>
-                        <span class="font-term text-2xl text-secondary">12/2024 → 07/2025</span>
-                    </div>
-                    <ul class="space-y-2.5 text-base text-ink-muted leading-relaxed mb-6">
-                        <li>▸ Engineered a real-time, offline-first POS and ERP platform for Android tablets and Desktop built on Kotlin Multiplatform, keeping multi-warehouse inventory synchronized across connectivity drops via Room and Supabase.</li>
-                        <li>▸ Implemented secure RPC-based stock transfer workflows to maintain data consistency across multiple warehouse locations.</li>
-                        <li>▸ Built automated CI/CD deployment pipelines using GitHub Actions for multi-platform test suites, artifact signing, and continuous delivery.</li>
-                    </ul>
-                    <div class="flex flex-wrap gap-2 mb-5">
-                        <span class="xp-chip">OFFLINE-FIRST SYNC</span>
-                        <span class="xp-chip">MULTI-WAREHOUSE RPC</span>
-                        <span class="xp-chip">GITHUB ACTIONS CI/CD</span>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="tech-tag">Kotlin Multiplatform</span>
-                        <span class="tech-tag">Room</span>
-                        <span class="tech-tag">Supabase</span>
-                        <span class="tech-tag">Compose Multiplatform</span>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- ──────────── LEVEL 02 — EDUCATION ──────────── -->
-        <section id="education" class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pb-section-gap">
-            <div class="level-header reveal-item">
-                <p class="font-pixel text-xs text-tertiary mb-3">LEVEL 02</p>
-                <h2 class="font-pixel text-2xl md:text-4xl text-ink leading-relaxed">TUTORIAL STAGE // EDUCATION</h2>
-            </div>
-
-            <div class="max-w-3xl mx-auto mt-14 space-y-8 reveal-item">
-                <!-- Bachelor's Degree -->
-                <div class="pixel-corners bg-surface border-2 border-line p-6 md:p-8 glow-primary">
-                    <div class="flex flex-col md:flex-row gap-6 items-start">
-                        <div class="pixel-corners-sm w-16 h-16 bg-tertiary/10 border-2 border-tertiary flex items-center justify-center text-3xl flex-shrink-0">
-                            🎓
-                        </div>
-                        <div class="flex-1">
-                            <span class="quest-tag bg-tertiary/15 text-tertiary border border-tertiary">TUTORIAL COMPLETE</span>
-                            <h3 class="font-pixel text-base md:text-lg text-ink mt-3">B.SC. IN COMPUTER SCIENCE</h3>
-                            <p class="text-ink-muted mt-2 text-base">Faculty of Science · Benha University · Benha, Egypt · 2019 – 2023 · GPA 3.24/4.0</p>
-                            <p class="text-ink-muted text-base leading-relaxed mt-3">
-                                Engineered a machine learning solution to predict diabetes using health metrics and
-                                classification models — the first boss fight before entering the industry.
-                            </p>
-                            <div class="flex flex-wrap gap-2 mt-4">
-                                <span class="tech-tag">Machine Learning</span>
-                                <span class="tech-tag">Python</span>
-                                <span class="tech-tag">Data Analysis</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ──────────── LEVEL 03 — PROJECTS ──────────── -->
-        <section id="projects" class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pb-section-gap">
-            <div class="level-header reveal-item">
-                <p class="font-pixel text-xs text-tertiary mb-3">LEVEL 03</p>
-                <h2 class="font-pixel text-2xl md:text-4xl text-ink leading-relaxed">PROJECT SELECT</h2>
-                <p class="text-ink-muted text-base mt-4 max-w-2xl">Choose your cartridge. Newest releases first — filter by genre.</p>
-            </div>
-
-            <!-- Filter tabs -->
-            <div class="flex flex-wrap gap-2 mt-8 reveal-item" id="project-filters">
-                <button class="filter-tab is-active" data-filter="all">ALL</button>
-                <button class="filter-tab" data-filter="kmp">KMP &amp; CROSS-PLATFORM</button>
-                <button class="filter-tab" data-filter="android">ANDROID</button>
-                <button class="filter-tab" data-filter="ai">AI &amp; GAME DEV</button>
-                <button class="filter-tab" data-filter="iot">IOT</button>
-            </div>
-
-            <!-- Cartridge grid -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-10" id="project-grid">
-
-                <div class="cartridge reveal-item" data-category="kmp">
-                    <div class="cartridge-label bg-secondary">KMP</div>
-                    <h3 class="cartridge-title">expense-tracker</h3>
-                    <p class="cartridge-desc">Cross-platform expense tracker: dashboard, budgets, recurring transactions, cross-tab sync, Clean Architecture. Built using Dream, the AI app-generation flow below.</p>
-                    <div class="flex flex-wrap gap-1.5 mb-4">
-                        <span class="tech-tag-sm">Clean Arch</span><span class="tech-tag-sm">Compose</span><span class="tech-tag-sm">via Dream</span>
-                    </div>
-                    <a href="https://github.com/Helmy2/expense-tracker" target="_blank" rel="noopener" class="cartridge-link">GITHUB ↗</a>
-                </div>
-
-                <div class="cartridge reveal-item" data-category="ai">
-                    <div class="cartridge-label bg-primary">AI FLOW</div>
-                    <h3 class="cartridge-title">Dream</h3>
-                    <p class="cartridge-desc">An AI flow that turns a prompt into a working app — scaffolding architecture, screens &amp; logic end-to-end. expense-tracker (above) was generated straight out of Dream.</p>
-                    <div class="flex flex-wrap gap-1.5 mb-4">
-                        <span class="tech-tag-sm">AI</span><span class="tech-tag-sm">Code Gen</span><span class="tech-tag-sm">Automation</span>
-                    </div>
-                    <a href="https://github.com/Helmy2/Dream" target="_blank" rel="noopener" class="cartridge-link">GITHUB ↗</a>
-                </div>
-
-                <div class="cartridge reveal-item" data-category="kmp">
-                    <div class="cartridge-label bg-primary">KMP</div>
-                    <h3 class="cartridge-title">Mudawama</h3>
-                    <p class="cartridge-desc">Offline-first Muslim habit tracker: prayer tracking, Quran progress, Athkar/Tasbeeh counter, Qibla compass.</p>
-                    <div class="flex flex-wrap gap-1.5 mb-4">
-                        <span class="tech-tag-sm">Offline-first</span><span class="tech-tag-sm">SwiftUI</span>
-                    </div>
-                    <a href="https://github.com/Helmy2/Mudawama" target="_blank" rel="noopener" class="cartridge-link">GITHUB ↗</a>
-                </div>
-
-                <div class="cartridge reveal-item" data-category="kmp">
-                    <div class="cartridge-label bg-xp">KMP</div>
-                    <h3 class="cartridge-title">Aura</h3>
-                    <p class="cartridge-desc">Wallpaper &amp; video discovery app powered by Pexels. MVI, infinite scroll, favorites, video playback — Compose + SwiftUI.</p>
-                    <div class="flex flex-wrap gap-1.5 mb-4">
-                        <span class="tech-tag-sm">MVI</span><span class="tech-tag-sm">SwiftUI</span>
-                    </div>
-                    <a href="https://github.com/Helmy2/Aura" target="_blank" rel="noopener" class="cartridge-link">GITHUB ↗</a>
-                </div>
-
-                <div class="cartridge reveal-item" data-category="kmp">
-                    <div class="cartridge-label bg-secondary">KMP</div>
-                    <h3 class="cartridge-title">hijri-date-picker</h3>
-                    <p class="cartridge-desc">Published KMP Hijri calendar picker for Android, iOS &amp; Desktop with timezone-aware rendering. Live on Maven Central.</p>
-                    <div class="flex flex-wrap gap-1.5 mb-4">
-                        <span class="tech-tag-sm">KMP</span><span class="tech-tag-sm">Android</span><span class="tech-tag-sm">iOS</span>
-                    </div>
-                    <div class="flex gap-4">
-                        <a href="https://github.com/Helmy2/hijri-date-picker" target="_blank" rel="noopener" class="cartridge-link">GITHUB ↗</a>
-                        <a href="https://central.sonatype.com/artifact/io.github.helmy2/hijri-date-picker" target="_blank" rel="noopener" class="cartridge-link">MAVEN ↗</a>
-                    </div>
-                </div>
-
-                <div class="cartridge reveal-item" data-category="android">
-                    <div class="cartridge-label bg-secondary">ANDROID</div>
-                    <h3 class="cartridge-title">Clarity</h3>
-                    <p class="cartridge-desc">Demonstrates custom Lint rules and modular architecture with Clean Architecture principles.</p>
-                    <div class="flex flex-wrap gap-1.5 mb-4">
-                        <span class="tech-tag-sm">Lint</span><span class="tech-tag-sm">Modularization</span>
-                    </div>
-                    <a href="https://github.com/Helmy2/Clarity" target="_blank" rel="noopener" class="cartridge-link">GITHUB ↗</a>
-                </div>
-
-                <div class="cartridge reveal-item" data-category="android">
-                    <div class="cartridge-label bg-xp">ANDROID</div>
-                    <h3 class="cartridge-title">WhatNowNews</h3>
-                    <p class="cartridge-desc">News aggregation app with real-time updates and Clean Architecture, built in Compose.</p>
-                    <div class="flex flex-wrap gap-1.5 mb-4">
-                        <span class="tech-tag-sm">Compose</span><span class="tech-tag-sm">Clean Arch</span>
-                    </div>
-                    <a href="https://github.com/Helmy2/WhatNowNews" target="_blank" rel="noopener" class="cartridge-link">GITHUB ↗</a>
-                </div>
-
-                <div class="cartridge reveal-item" data-category="kmp">
-                    <div class="cartridge-label bg-primary">KMP</div>
-                    <h3 class="cartridge-title">Safar</h3>
-                    <p class="cartridge-desc">Delivery ops platform digitizing dispatch, invoicing &amp; payroll. Supabase Edge Functions + Row-Level Security. -90% manual overhead.</p>
-                    <div class="flex flex-wrap gap-1.5 mb-4">
-                        <span class="tech-tag-sm">Compose MP</span><span class="tech-tag-sm">Supabase</span><span class="tech-tag-sm">MVI</span>
-                    </div>
-                    <a href="https://github.com/Helmy2" target="_blank" rel="noopener" class="cartridge-link">GITHUB ↗</a>
-                </div>
-
-                <div class="cartridge reveal-item" data-category="android">
-                    <div class="cartridge-label bg-tertiary">ANDROID</div>
-                    <h3 class="cartridge-title">PixelBit</h3>
-                    <p class="cartridge-desc">E-commerce app: onboarding, auth, browsing, cart, checkout &amp; profile — built with Navigation 3.</p>
-                    <div class="flex flex-wrap gap-1.5 mb-4">
-                        <span class="tech-tag-sm">Compose</span><span class="tech-tag-sm">Nav 3</span>
-                    </div>
-                    <a href="https://github.com/Helmy2/PixelBit" target="_blank" rel="noopener" class="cartridge-link">GITHUB ↗</a>
-                </div>
-
-                <div class="cartridge reveal-item" data-category="kmp">
-                    <div class="cartridge-label bg-xp">KMP</div>
-                    <h3 class="cartridge-title">CleanEntry</h3>
-                    <p class="cartridge-desc">Case study for Android, iOS &amp; Desktop: Clean Architecture, MVI, Compose Multiplatform + hybrid SwiftUI.</p>
-                    <div class="flex flex-wrap gap-1.5 mb-4">
-                        <span class="tech-tag-sm">Clean Arch</span><span class="tech-tag-sm">MVI</span>
-                    </div>
-                    <a href="https://github.com/Helmy2/CleanEntry" target="_blank" rel="noopener" class="cartridge-link">GITHUB ↗</a>
-                </div>
-
-                <div class="cartridge reveal-item" data-category="kmp">
-                    <div class="cartridge-label bg-tertiary">KMP</div>
-                    <h3 class="cartridge-title">POS-ERP</h3>
-                    <p class="cartridge-desc">Offline-first POS + ERP for Android &amp; Desktop. Room + Supabase sync, role-based access, real-time updates.</p>
-                    <div class="flex flex-wrap gap-1.5 mb-4">
-                        <span class="tech-tag-sm">Room</span><span class="tech-tag-sm">RBAC</span>
-                    </div>
-                    <a href="https://github.com/Helmy2/POS-ERP" target="_blank" rel="noopener" class="cartridge-link">GITHUB ↗</a>
-                </div>
-
-                <div class="cartridge reveal-item" data-category="iot">
-                    <div class="cartridge-label bg-primary">IOT</div>
-                    <h3 class="cartridge-title">IoT Environmental Monitor</h3>
-                    <p class="cartridge-desc">ESP8266 sensor streams live data to Firebase. Native Android dashboard with charts, offline caching, push alerts.</p>
-                    <div class="flex flex-wrap gap-1.5 mb-4">
-                        <span class="tech-tag-sm">ESP8266</span><span class="tech-tag-sm">Firebase</span>
-                    </div>
-                    <a href="https://github.com/Helmy2/TempReader" target="_blank" rel="noopener" class="cartridge-link">GITHUB ↗</a>
-                </div>
-
-                <div class="cartridge reveal-item" data-category="kmp">
-                    <div class="cartridge-label bg-tertiary">KMP</div>
-                    <h3 class="cartridge-title">CrossCart</h3>
-                    <p class="cartridge-desc">Multi-vendor e-commerce storefront across Android, iOS &amp; Desktop. Clean MVI, real-time sync via Supabase, offline support.</p>
-                    <div class="flex flex-wrap gap-1.5 mb-4">
-                        <span class="tech-tag-sm">MVI</span><span class="tech-tag-sm">Supabase</span><span class="tech-tag-sm">Offline</span>
-                    </div>
-                    <a href="https://github.com/Helmy2/CrossCart" target="_blank" rel="noopener" class="cartridge-link">GITHUB ↗</a>
-                </div>
-
-                <div class="cartridge reveal-item" data-category="android">
-                    <div class="cartridge-label bg-primary">ANDROID</div>
-                    <h3 class="cartridge-title">WanderPedia</h3>
-                    <p class="cartridge-desc">Explore world wonders with Clean Architecture + two MVI patterns. Google Maps, Firebase, Hilt, Room caching.</p>
-                    <div class="flex flex-wrap gap-1.5 mb-4">
-                        <span class="tech-tag-sm">Maps</span><span class="tech-tag-sm">Hilt</span>
-                    </div>
-                    <a href="https://github.com/Helmy2/WanderPedia" target="_blank" rel="noopener" class="cartridge-link">GITHUB ↗</a>
-                </div>
-
-                <div class="cartridge reveal-item" data-category="android">
-                    <div class="cartridge-label bg-primary">ANDROID</div>
-                    <h3 class="cartridge-title">ShowMagnet</h3>
-                    <p class="cartridge-desc">Movie discovery via the TMDB API. Clean Architecture, MVI, Hilt for DI, Room for local persistence.</p>
-                    <div class="flex flex-wrap gap-1.5 mb-4">
-                        <span class="tech-tag-sm">TMDB</span><span class="tech-tag-sm">MVI</span>
-                    </div>
-                    <a href="https://github.com/Helmy2/ShowMagnet" target="_blank" rel="noopener" class="cartridge-link">GITHUB ↗</a>
-                </div>
-
-                <div class="cartridge reveal-item" data-category="ai">
-                    <div class="cartridge-label bg-xp">AI / GAME</div>
-                    <h3 class="cartridge-title">Diabetes Prediction</h3>
-                    <p class="cartridge-desc">Random Forest classifier predicting diabetes with 0.94 AUC. Feature selection, class imbalance handling, ONNX deployment.</p>
-                    <div class="flex flex-wrap gap-1.5 mb-4">
-                        <span class="tech-tag-sm">ML</span><span class="tech-tag-sm">ONNX</span>
-                    </div>
-                    <a href="https://github.com/Helmy2/Diabetes-Health-Indicators" target="_blank" rel="noopener" class="cartridge-link">GITHUB ↗</a>
-                </div>
-
-                <div class="cartridge reveal-item" data-category="android">
-                    <div class="cartridge-label bg-tertiary">ANDROID</div>
-                    <h3 class="cartridge-title">Location Reminder</h3>
-                    <p class="cartridge-desc">Geofence-powered to-do app triggering reminders by location. MVVM, classic Views, Koin DI.</p>
-                    <div class="flex flex-wrap gap-1.5 mb-4">
-                        <span class="tech-tag-sm">MVVM</span><span class="tech-tag-sm">Geofencing</span>
-                    </div>
-                    <a href="https://github.com/Helmy2/Location-Reminder" target="_blank" rel="noopener" class="cartridge-link">GITHUB ↗</a>
-                </div>
-
-                <div class="cartridge reveal-item" data-category="ai">
-                    <div class="cartridge-label bg-tertiary">AI / GAME</div>
-                    <h3 class="cartridge-title">AI-Powered Pacman</h3>
-                    <p class="cartridge-desc">Classic Pacman built in Pygame — ghosts hunt you down using DFS/BFS search algorithms. Unpredictable on purpose.</p>
-                    <div class="flex flex-wrap gap-1.5 mb-4">
-                        <span class="tech-tag-sm">Python</span><span class="tech-tag-sm">Pygame</span><span class="tech-tag-sm">AI Search</span>
-                    </div>
-                    <a href="https://github.com/Helmy2/Pacman-Game" target="_blank" rel="noopener" class="cartridge-link">GITHUB ↗</a>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- ──────────── LEVEL 04 — SKILLS ──────────── -->
-        <section id="skills" class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pb-section-gap">
-            <div class="level-header reveal-item">
-                <p class="font-pixel text-xs text-tertiary mb-3">LEVEL 04</p>
-                <h2 class="font-pixel text-2xl md:text-4xl text-ink leading-relaxed">SKILL TREE // INVENTORY</h2>
-                <p class="text-ink-muted text-base mt-4 max-w-2xl">Power-ups collected across the campaign.</p>
-            </div>
-
-            <div class="space-y-8 mt-14">
-                <div class="pixel-corners bg-surface border-2 border-line p-6 md:p-8 reveal-item glow-primary">
-                    <h3 class="font-pixel text-sm text-ink mb-5">📱 MOBILE &amp; ARCHITECTURE</h3>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="skill-slot is-key">Kotlin</span>
-                        <span class="skill-slot">Java</span>
-                        <span class="skill-slot">Jetpack Compose</span>
-                        <span class="skill-slot">Kotlin Multiplatform</span>
-                        <span class="skill-slot">Compose Multiplatform</span>
-                        <span class="skill-slot">Clean Architecture</span>
-                        <span class="skill-slot">GoF Design Patterns</span>
-                        <span class="skill-slot">MVVM</span>
-                        <span class="skill-slot">MVI</span>
-                        <span class="skill-slot">Coroutines</span>
-                        <span class="skill-slot">Flow</span>
-                        <span class="skill-slot">Navigation 3</span>
-                        <span class="skill-slot">Hilt</span>
-                        <span class="skill-slot">WorkManager</span>
-                    </div>
-                </div>
-
-                <div class="pixel-corners bg-surface border-2 border-line p-6 md:p-8 reveal-item glow-primary">
-                    <h3 class="font-pixel text-sm text-ink mb-5">🛰 PLATFORM, NETWORKING &amp; SECURITY</h3>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="skill-slot is-key">Ktor</span>
-                        <span class="skill-slot">Kotlinx Serialization</span>
-                        <span class="skill-slot">Retrofit</span>
-                        <span class="skill-slot">JWT</span>
-                        <span class="skill-slot">Koin</span>
-                        <span class="skill-slot">Room</span>
-                        <span class="skill-slot">Swift</span>
-                        <span class="skill-slot">SwiftUI</span>
-                        <span class="skill-slot">Firebase</span>
-                        <span class="skill-slot">Supabase</span>
-                        <span class="skill-slot">REST</span>
-                        <span class="skill-slot">Google Tink</span>
-                        <span class="skill-slot">Encrypted DataStore</span>
-                    </div>
-                </div>
-
-                <div class="pixel-corners bg-surface border-2 border-line p-6 md:p-8 reveal-item glow-primary">
-                    <h3 class="font-pixel text-sm text-ink mb-5">🛠 TOOLS &amp; TESTING</h3>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="skill-slot is-key">Git</span>
-                        <span class="skill-slot">GitHub Actions</span>
-                        <span class="skill-slot">CI/CD</span>
-                        <span class="skill-slot">Gradle</span>
-                        <span class="skill-slot">Version Catalogs</span>
-                        <span class="skill-slot">JUnit</span>
-                        <span class="skill-slot">Mockito / Mokkery</span>
-                        <span class="skill-slot">Compose UI Testing</span>
-                        <span class="skill-slot">Screenshot Testing</span>
-                        <span class="skill-slot">Maestro</span>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- ──────────── ACHIEVEMENTS — CERTIFICATIONS ──────────── -->
-        <section id="achievements" class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pb-section-gap">
-            <div class="level-header reveal-item">
-                <p class="font-pixel text-xs text-tertiary mb-3">BONUS STAGE</p>
-                <h2 class="font-pixel text-2xl md:text-4xl text-ink leading-relaxed">ACHIEVEMENTS UNLOCKED</h2>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-14">
-                <div class="achievement reveal-item">
-                    <span class="text-2xl">🏆</span>
-                    <div>
-                        <p class="achievement-title">Building Industry-Level Compose Multiplatform Apps</p>
-                        <p class="achievement-meta">PL-Coding · 2026</p>
-                    </div>
-                </div>
-                <div class="achievement reveal-item">
-                    <span class="text-2xl">🏆</span>
-                    <div>
-                        <p class="achievement-title">Android Developer Track</p>
-                        <p class="achievement-meta">Digital Egypt Builders Initiative · 2025</p>
-                    </div>
-                </div>
-                <div class="achievement reveal-item">
-                    <span class="text-2xl">🥈</span>
-                    <div>
-                        <p class="achievement-title">Android Application Developer Track</p>
-                        <p class="achievement-meta">ITI · 2023</p>
-                    </div>
-                </div>
-                <div class="achievement reveal-item">
-                    <span class="text-2xl">🥈</span>
-                    <div>
-                        <p class="achievement-title">Advanced Android Nanodegree</p>
-                        <p class="achievement-meta">Udacity &amp; FWD · 2022</p>
-                    </div>
-                </div>
-                <div class="achievement reveal-item">
-                    <span class="text-2xl">🥈</span>
-                    <div>
-                        <p class="achievement-title">Machine Learning Specialization</p>
-                        <p class="achievement-meta">DeepLearning.AI / Coursera · 2022</p>
-                    </div>
-                </div>
-                <div class="achievement reveal-item">
-                    <span class="text-2xl">🥉</span>
-                    <div>
-                        <p class="achievement-title">CS50: Computer Science</p>
-                        <p class="achievement-meta">Harvard University · 2021</p>
-                    </div>
-                </div>
-                <div class="achievement reveal-item">
-                    <span class="text-2xl">🥉</span>
-                    <div>
-                        <p class="achievement-title">Algorithmic Toolbox</p>
-                        <p class="achievement-meta">Coursera · 2021</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ──────────── SIDE QUEST — HOBBIES ──────────── -->
-        <section id="hobbies" class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pb-section-gap">
-            <div class="level-header reveal-item">
-                <p class="font-pixel text-xs text-tertiary mb-3">SIDE QUEST</p>
-                <h2 class="font-pixel text-2xl md:text-4xl text-ink leading-relaxed">OFF THE CLOCK</h2>
-                <p class="text-ink-muted text-base mt-4 max-w-2xl">The stats that don't go on a resume.</p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-14">
-                <div class="achievement reveal-item">
-                    <span class="text-2xl">🏃</span>
-                    <div>
-                        <p class="achievement-title">Running</p>
-                        <p class="achievement-meta">Logging miles like XP points</p>
-                    </div>
-                </div>
-                <div class="achievement reveal-item">
-                    <span class="text-2xl">⚽</span>
-                    <div>
-                        <p class="achievement-title">Football</p>
-                        <p class="achievement-meta">Weekend five-a-side, usually left wing</p>
-                    </div>
-                </div>
-                <div class="achievement reveal-item">
-                    <span class="text-2xl">🎮</span>
-                    <div>
-                        <p class="achievement-title">Video Games</p>
-                        <p class="achievement-meta">Still chasing high scores</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ──────────── FINAL STAGE — CONTACT ──────────── -->
-        <section id="contact" class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pb-section-gap">
-            <div class="level-header reveal-item">
-                <p class="font-pixel text-xs text-tertiary mb-3">FINAL STAGE</p>
-                <h2 class="font-pixel text-2xl md:text-4xl text-ink leading-relaxed">CONTINUE?</h2>
-                <p class="text-ink-muted text-base mt-4 max-w-2xl">Insert coin to start a new project together.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-14 reveal-item">
-
-                <!-- Info menu -->
-                <div class="pixel-corners bg-surface border-2 border-line p-6 md:p-8 glow-primary">
-                    <p class="font-pixel text-xs text-secondary mb-6">— SELECT AN OPTION —</p>
-                    <div class="space-y-1">
-                        <a href="mailto:mohelmy.eng@gmail.com" class="contact-row">
-                            <span class="contact-row-arrow">▸</span> mohelmy.eng@gmail.com
+                    <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
+                        <a href="assets/Mohamed_Helmy_Resume.pdf" download class="btn-primary">
+                            Download CV
                         </a>
-                        <div class="contact-row">
-                            <span class="contact-row-arrow">▸</span> Cairo, Egypt — Remote / Worldwide
-                        </div>
-                        <div class="contact-row">
-                            <span class="contact-row-arrow">▸</span> Available for new contracts
-                        </div>
-                    </div>
-
-                    <div class="flex gap-3 mt-8">
-                        <a href="https://github.com/helmy2" target="_blank" rel="noopener" class="social-btn" aria-label="GitHub">
-                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
-                            </svg>
-                        </a>
-                        <a href="https://linkedin.com/in/mo-helmy" target="_blank" rel="noopener" class="social-btn" aria-label="LinkedIn">
-                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-                            </svg>
-                        </a>
-                        <a href="assets/Mohamed_Helmy_Resume.pdf" download class="social-btn" aria-label="Download Resume">
-                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 1.5L18.5 9H13V3.5zM12 17l-4-4h2.5v-4h3v4H16l-4 4z" />
-                            </svg>
-                        </a>
+                        <button type="button" class="prose-link bg-transparent border-0 p-0 text-sm cursor-pointer font-mono"
+                            data-copy-email="mohelmy.eng@gmail.com">
+                            <span data-copy-label>mohelmy.eng@gmail.com</span>
+                        </button>
+                        <a href="https://github.com/Helmy2" target="_blank" rel="noopener noreferrer"
+                            class="prose-link text-sm">GitHub ↗</a>
+                        <a href="https://www.linkedin.com/in/mo-helmy" target="_blank" rel="noopener noreferrer"
+                            class="prose-link text-sm">LinkedIn ↗</a>
                     </div>
                 </div>
 
-                <!-- Big CTA -->
-                <div class="pixel-corners bg-primary/10 border-2 border-primary p-6 md:p-8 flex flex-col justify-center items-start glow-primary">
-                    <p class="font-pixel text-xs text-primary mb-4">1UP</p>
-                    <h3 class="font-pixel text-base md:text-lg text-ink leading-relaxed mb-4">READY PLAYER TWO?</h3>
-                    <p class="text-ink-muted text-base leading-relaxed mb-6">
-                        Got an Android or Kotlin Multiplatform project that needs a co-op partner? Let's team up.
-                    </p>
-                    <a href="mailto:mohelmy.eng@gmail.com" class="btn-arcade pixel-corners-sm bg-primary text-background px-7 py-3.5 font-pixel text-xs">
-                        ▶ SEND MESSAGE
+                <!-- Right Column: Portrait -->
+                <figure class="w-44 sm:w-52 md:w-full m-0">
+                    <div class="portrait-frame aspect-[4/5] overflow-hidden">
+                        <picture>
+                            <source srcset="assets/profile.webp" type="image/webp">
+                            <img src="assets/profile.jpg" alt="Mohamed Helmy" width="230" height="288" fetchpriority="high"
+                                class="w-full h-full object-cover object-[center_18%]">
+                        </picture>
+                    </div>
+                    <figcaption class="mt-2.5 font-mono text-[11px] text-ink-subtle">
+                        Cairo, Egypt · UTC+2
+                    </figcaption>
+                </figure>
+
+            </div>
+        </section>
+
+        <!-- ──────────── WORK / EXPERIENCE ──────────── -->
+        <section id="work" class="pt-12 pb-16 md:pb-24 border-t border-hairline">
+            <h2 class="section-label mb-8">Work</h2>
+
+            <div class="space-y-12">
+
+                <!-- Areeb Technology -->
+                <article class="grid grid-cols-1 sm:grid-cols-[165px_1fr] gap-2 sm:gap-8 reveal-item">
+                    <div class="font-mono text-xs text-ink-subtle pt-0.5">
+                        <p>Jul 2025 – Present</p>
+                        <p class="mt-1">Cairo, Egypt</p>
+                    </div>
+
+                    <div>
+                        <h3 class="text-base font-medium text-ink">
+                            Android Software Engineer · <span class="text-ink-muted font-normal">Areeb Technology</span>
+                        </h3>
+                        <ul class="mt-3 space-y-2.5 text-[15px] text-ink-muted leading-[1.65] list-disc pl-4">
+                            <li>
+                                Architected core production flows for
+                                <a href="https://play.google.com/store/apps/details?id=com.areeb.cadaa&hl=en" target="_blank"
+                                    rel="noopener noreferrer" class="prose-link">Cadaa</a>
+                                (a CMA-licensed Saudi investment platform) and Boxooo—covering regulatory KYC verification,
+                                biometric authentication, onboarding, push notifications, and full Arabic RTL localization.
+                            </li>
+                            <li>
+                                Spearheaded the proof-of-concept and technical migration blueprint for sharing validation and
+                                networking layers via Kotlin Multiplatform under Clean Architecture.
+                            </li>
+                            <li>
+                                Broke a monolithic codebase into 30+ independent Gradle modules, standardized Version Catalogs
+                                and Navigation 3, and optimized build caching—cutting clean builds by 30% and incremental
+                                compiles by 15%.
+                            </li>
+                            <li>
+                                Replaced legacy NDK/JNI cryptography with Google Tink and encrypted DataStore, and migrated
+                                Retrofit/Gson to Ktor + Kotlinx Serialization with connection pooling (-20% API latency).
+                            </li>
+                        </ul>
+                        <p class="mt-4 font-mono text-xs text-ink-subtle">
+                            Kotlin · Jetpack Compose · KMP · Ktor · Google Tink · Navigation 3 · Gradle
+                        </p>
+                    </div>
+                </article>
+
+                <!-- NTI -->
+                <article class="grid grid-cols-1 sm:grid-cols-[165px_1fr] gap-2 sm:gap-8 reveal-item">
+                    <div class="font-mono text-xs text-ink-subtle pt-0.5">
+                        <p>Oct 2026 – Present</p>
+                        <p class="mt-1">Part-Time</p>
+                    </div>
+
+                    <div>
+                        <h3 class="text-base font-medium text-ink">
+                            Software Engineering Instructor · <span class="text-ink-muted font-normal">National Telecommunication Institute (NTI)</span>
+                        </h3>
+                        <ul class="mt-3 space-y-2.5 text-[15px] text-ink-muted leading-[1.65] list-disc pl-4">
+                            <li>
+                                Instructing ~40 software engineers across two national workforce programs at NTI—Enterprise Java
+                                (HireReady Initiative) and Kotlin backend engineering (Bank Misr Program).
+                            </li>
+                            <li>
+                                Covering Core &amp; Enterprise Java, OOP modeling, Clean Architecture, SOLID principles, 16+ Gang
+                                of Four design patterns, and modern Kotlin with Coroutines and Flow.
+                            </li>
+                        </ul>
+                        <p class="mt-4 font-mono text-xs text-ink-subtle">
+                            Java · Kotlin · Clean Architecture · SOLID · 16+ GoF Patterns · Coroutines &amp; Flow
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Freelance -->
+                <article class="grid grid-cols-1 sm:grid-cols-[165px_1fr] gap-2 sm:gap-8 reveal-item">
+                    <div class="font-mono text-xs text-ink-subtle pt-0.5">
+                        <p>Dec 2024 – Jul 2025</p>
+                        <p class="mt-1">Remote</p>
+                    </div>
+
+                    <div>
+                        <h3 class="text-base font-medium text-ink">
+                            KMP Software Engineer · <span class="text-ink-muted font-normal">Freelance</span>
+                        </h3>
+                        <ul class="mt-3 space-y-2.5 text-[15px] text-ink-muted leading-[1.65] list-disc pl-4">
+                            <li>
+                                Built an offline-first POS and ERP platform for Android tablets and Desktop on Kotlin
+                                Multiplatform, keeping multi-warehouse inventory synced across connectivity drops via Room and
+                                Supabase.
+                            </li>
+                            <li>
+                                Implemented RPC-based stock transfer workflows for multi-warehouse consistency and automated
+                                multi-platform testing, signing, and delivery with GitHub Actions CI/CD.
+                            </li>
+                        </ul>
+                        <p class="mt-4 font-mono text-xs text-ink-subtle">
+                            Kotlin Multiplatform · Compose Multiplatform · Room · Supabase · GitHub Actions
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ──────────── SELECTED PROJECTS + ARCHIVE ──────────── -->
+        <section id="projects" class="pt-12 pb-16 md:pb-24 border-t border-hairline">
+            <h2 class="section-label mb-8">Selected Projects</h2>
+
+            <!-- 2x2 Editorial Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+
+                <!-- 1. hijri-date-picker -->
+                <article class="project-card p-6 flex flex-col justify-between reveal-item">
+                    <div>
+                        <div class="flex items-baseline justify-between gap-3 mb-2">
+                            <h3 class="text-base font-medium text-ink">hijri-date-picker</h3>
+                            <span class="font-mono text-[11px] text-ink-subtle">Android · iOS · Desktop</span>
+                        </div>
+                        <p class="text-sm text-ink-muted leading-relaxed mb-4">
+                            A Kotlin Multiplatform Hijri calendar picker with timezone-aware date math, localization,
+                            comprehensive documentation, and multi-platform sample apps. Published on Maven Central.
+                        </p>
+                    </div>
+
+                    <div>
+                        <div class="bg-canvas border border-hairline rounded-md px-3 py-2 font-mono text-[11px] text-ink-muted flex items-center justify-between gap-2 mb-4">
+                            <span class="truncate">io.github.helmy2:hijri-date-picker</span>
+                            <button type="button"
+                                class="text-ink-subtle hover:text-ink bg-transparent border-0 p-0 text-[11px] font-mono cursor-pointer flex-shrink-0"
+                                data-copy-text="io.github.helmy2:hijri-date-picker">
+                                <span data-copy-label>Copy</span>
+                            </button>
+                        </div>
+                        <div class="flex items-center gap-4 text-xs">
+                            <a href="https://central.sonatype.com/artifact/io.github.helmy2/hijri-date-picker" target="_blank"
+                                rel="noopener noreferrer" class="prose-link">Maven Central ↗</a>
+                            <a href="https://github.com/Helmy2/hijri-date-picker" target="_blank"
+                                rel="noopener noreferrer" class="prose-link">GitHub ↗</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 2. Safar -->
+                <article class="project-card p-6 flex flex-col justify-between reveal-item">
+                    <div>
+                        <div class="flex items-baseline justify-between gap-3 mb-2">
+                            <h3 class="text-base font-medium text-ink">Safar</h3>
+                            <span class="font-mono text-[11px] text-ink-subtle">Android · Desktop</span>
+                        </div>
+                        <p class="text-sm text-ink-muted leading-relaxed mb-4">
+                            Delivery operations platform replacing manual spreadsheets for driver dispatch, invoicing, and
+                            payroll—targeting an estimated 90% reduction in manual ops overhead with Supabase Edge Functions and
+                            Row-Level Security.
+                        </p>
+                    </div>
+
+                    <div>
+                        <div class="bg-canvas border border-hairline rounded-md px-3 py-2 font-mono text-[11px] text-ink-subtle mb-4 truncate">
+                            Compose MP → Supabase Edge + RLS
+                        </div>
+                        <div class="flex items-center gap-4 text-xs text-ink-subtle">
+                            <span>Client project</span>
+                            <span>·</span>
+                            <a href="https://github.com/Helmy2" target="_blank" rel="noopener noreferrer"
+                                class="prose-link">GitHub Profile ↗</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 3. POS-ERP -->
+                <article class="project-card p-6 flex flex-col justify-between reveal-item">
+                    <div>
+                        <div class="flex items-baseline justify-between gap-3 mb-2">
+                            <h3 class="text-base font-medium text-ink">POS-ERP</h3>
+                            <span class="font-mono text-[11px] text-ink-subtle">Tablet · Desktop</span>
+                        </div>
+                        <p class="text-sm text-ink-muted leading-relaxed mb-4">
+                            Offline-first Point of Sale and Enterprise Resource Planning app built in KMP. Keeps
+                            multi-warehouse stock consistent during network drops with local Room storage, RBAC, and RPC sync.
+                        </p>
+                    </div>
+
+                    <div>
+                        <div class="bg-canvas border border-hairline rounded-md px-3 py-2 font-mono text-[11px] text-ink-subtle mb-4 truncate">
+                            Room (Local) ⇄ Supabase RPC · Actions CI/CD
+                        </div>
+                        <div class="flex items-center gap-4 text-xs">
+                            <a href="https://github.com/Helmy2/POS-ERP" target="_blank" rel="noopener noreferrer"
+                                class="prose-link">GitHub ↗</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 4. Dream -> expense-tracker -->
+                <article class="project-card p-6 flex flex-col justify-between reveal-item">
+                    <div>
+                        <div class="flex items-baseline justify-between gap-3 mb-2">
+                            <h3 class="text-base font-medium text-ink">Dream → expense-tracker</h3>
+                            <span class="font-mono text-[11px] text-ink-subtle">AI Flow · Android · iOS</span>
+                        </div>
+                        <p class="text-sm text-ink-muted leading-relaxed mb-4">
+                            An AI workflow (<span class="text-ink">Dream</span>) that turns a prompt into a working app—used
+                            to generate the full cross-platform <span class="text-ink">expense-tracker</span> codebase with
+                            Jetpack Compose, native SwiftUI, and Clean Architecture.
+                        </p>
+                    </div>
+
+                    <div>
+                        <div class="bg-canvas border border-hairline rounded-md px-3 py-2 font-mono text-[11px] text-ink-subtle mb-4 truncate">
+                            Prompt → Shared KMP Domain → Compose + SwiftUI
+                        </div>
+                        <div class="flex items-center gap-4 text-xs">
+                            <a href="https://github.com/Helmy2/Dream" target="_blank" rel="noopener noreferrer"
+                                class="prose-link">Dream ↗</a>
+                            <a href="https://github.com/Helmy2/expense-tracker" target="_blank" rel="noopener noreferrer"
+                                class="prose-link">expense-tracker ↗</a>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- More Projects (Filterable Row Index) -->
+            <div id="archive" class="mt-16 reveal-item">
+                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 mb-5">
+                    <h3 class="section-label">More Projects</h3>
+
+                    <div id="project-filters" class="flex flex-wrap gap-5" role="group" aria-label="Filter projects">
+                        <button type="button" class="filter-tab is-active" data-filter="all" aria-pressed="true">All (13)</button>
+                        <button type="button" class="filter-tab" data-filter="kmp" aria-pressed="false">KMP (4)</button>
+                        <button type="button" class="filter-tab" data-filter="android" aria-pressed="false">Android (6)</button>
+                        <button type="button" class="filter-tab" data-filter="ai" aria-pressed="false">AI &amp; ML (2)</button>
+                        <button type="button" class="filter-tab" data-filter="iot" aria-pressed="false">IoT (1)</button>
+                    </div>
+                </div>
+
+                <div id="project-grid" class="divide-y divide-hairline border-t border-b border-hairline">
+
+                    <!-- KMP (4) -->
+                    <a href="https://github.com/Helmy2/CrossCart" target="_blank" rel="noopener noreferrer"
+                        class="archive-row group" data-category="kmp">
+                        <span class="text-sm font-medium text-ink group-hover:text-accent transition-colors">CrossCart</span>
+                        <span class="text-sm text-ink-muted">Multi-platform e-commerce storefront across Android, iOS &amp; Desktop</span>
+                        <span class="font-mono text-xs text-ink-subtle">Compose MP · Supabase ↗</span>
                     </a>
+
+                    <a href="https://github.com/Helmy2/Mudawama" target="_blank" rel="noopener noreferrer"
+                        class="archive-row group" data-category="kmp">
+                        <span class="text-sm font-medium text-ink group-hover:text-accent transition-colors">Mudawama</span>
+                        <span class="text-sm text-ink-muted">Offline-first Muslim habit tracker with prayer, Quran, Athkar &amp; Qibla</span>
+                        <span class="font-mono text-xs text-ink-subtle">KMP · SwiftUI ↗</span>
+                    </a>
+
+                    <a href="https://github.com/Helmy2/Aura" target="_blank" rel="noopener noreferrer"
+                        class="archive-row group" data-category="kmp">
+                        <span class="text-sm font-medium text-ink group-hover:text-accent transition-colors">Aura</span>
+                        <span class="text-sm text-ink-muted">Wallpaper &amp; video discovery app powered by Pexels with MVI</span>
+                        <span class="font-mono text-xs text-ink-subtle">Compose · SwiftUI ↗</span>
+                    </a>
+
+                    <a href="https://github.com/Helmy2/CleanEntry" target="_blank" rel="noopener noreferrer"
+                        class="archive-row group" data-category="kmp">
+                        <span class="text-sm font-medium text-ink group-hover:text-accent transition-colors">CleanEntry</span>
+                        <span class="text-sm text-ink-muted">KMP case study pairing Clean Architecture, MVI &amp; hybrid SwiftUI</span>
+                        <span class="font-mono text-xs text-ink-subtle">Clean Arch · MVI ↗</span>
+                    </a>
+
+                    <!-- Android (6) -->
+                    <a href="https://github.com/Helmy2/PixelBit" target="_blank" rel="noopener noreferrer"
+                        class="archive-row group" data-category="android">
+                        <span class="text-sm font-medium text-ink group-hover:text-accent transition-colors">PixelBit</span>
+                        <span class="text-sm text-ink-muted">Android e-commerce app built with Jetpack Compose and Navigation 3</span>
+                        <span class="font-mono text-xs text-ink-subtle">Compose · Nav 3 ↗</span>
+                    </a>
+
+                    <a href="https://github.com/Helmy2/Clarity" target="_blank" rel="noopener noreferrer"
+                        class="archive-row group" data-category="android">
+                        <span class="text-sm font-medium text-ink group-hover:text-accent transition-colors">Clarity</span>
+                        <span class="text-sm text-ink-muted">Reference app demonstrating custom Lint rules and modular Clean Architecture</span>
+                        <span class="font-mono text-xs text-ink-subtle">Lint · Modules ↗</span>
+                    </a>
+
+                    <a href="https://github.com/Helmy2/WanderPedia" target="_blank" rel="noopener noreferrer"
+                        class="archive-row group" data-category="android">
+                        <span class="text-sm font-medium text-ink group-hover:text-accent transition-colors">WanderPedia</span>
+                        <span class="text-sm text-ink-muted">World wonders explorer with two MVI patterns, Maps, Firebase &amp; Room</span>
+                        <span class="font-mono text-xs text-ink-subtle">Maps · Hilt · Room ↗</span>
+                    </a>
+
+                    <a href="https://github.com/Helmy2/WhatNowNews" target="_blank" rel="noopener noreferrer"
+                        class="archive-row group" data-category="android">
+                        <span class="text-sm font-medium text-ink group-hover:text-accent transition-colors">WhatNowNews</span>
+                        <span class="text-sm text-ink-muted">Real-time news aggregation app built in Kotlin and Jetpack Compose</span>
+                        <span class="font-mono text-xs text-ink-subtle">Compose · Clean Arch ↗</span>
+                    </a>
+
+                    <a href="https://github.com/Helmy2/ShowMagnet" target="_blank" rel="noopener noreferrer"
+                        class="archive-row group" data-category="android">
+                        <span class="text-sm font-medium text-ink group-hover:text-accent transition-colors">ShowMagnet</span>
+                        <span class="text-sm text-ink-muted">Movie discovery app using TMDB, MVI, Jetpack Compose, Hilt &amp; Room</span>
+                        <span class="font-mono text-xs text-ink-subtle">TMDB · MVI · Hilt ↗</span>
+                    </a>
+
+                    <a href="https://github.com/Helmy2/Location-Reminder" target="_blank" rel="noopener noreferrer"
+                        class="archive-row group" data-category="android">
+                        <span class="text-sm font-medium text-ink group-hover:text-accent transition-colors">Location Reminder</span>
+                        <span class="text-sm text-ink-muted">Geofence-powered to-do app built with MVVM, Android Views &amp; Koin</span>
+                        <span class="font-mono text-xs text-ink-subtle">Geofencing · Koin ↗</span>
+                    </a>
+
+                    <!-- AI & ML (2) -->
+                    <a href="https://github.com/Helmy2/Diabetes-Health-Indicators" target="_blank" rel="noopener noreferrer"
+                        class="archive-row group" data-category="ai">
+                        <span class="text-sm font-medium text-ink group-hover:text-accent transition-colors">Diabetes Prediction</span>
+                        <span class="text-sm text-ink-muted">Random Forest classifier achieving 0.94 AUC, deployed via ONNX</span>
+                        <span class="font-mono text-xs text-ink-subtle">0.94 AUC · ONNX ↗</span>
+                    </a>
+
+                    <a href="https://github.com/Helmy2/Pacman-Game" target="_blank" rel="noopener noreferrer"
+                        class="archive-row group" data-category="ai">
+                        <span class="text-sm font-medium text-ink group-hover:text-accent transition-colors">AI-Powered Pacman</span>
+                        <span class="text-sm text-ink-muted">Pygame Pacman with intelligent ghost pathfinding using DFS/BFS search</span>
+                        <span class="font-mono text-xs text-ink-subtle">Python · DFS/BFS ↗</span>
+                    </a>
+
+                    <!-- IoT (1) -->
+                    <a href="https://github.com/Helmy2/TempReader" target="_blank" rel="noopener noreferrer"
+                        class="archive-row group" data-category="iot">
+                        <span class="text-sm font-medium text-ink group-hover:text-accent transition-colors">IoT Environmental Monitor</span>
+                        <span class="text-sm text-ink-muted">ESP8266 live telemetry to Firebase with an offline-capable Android dashboard</span>
+                        <span class="font-mono text-xs text-ink-subtle">ESP8266 · Firebase ↗</span>
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ──────────── STACK (CALM TYPOGRAPHIC DEFINITION LIST) ──────────── -->
+        <section id="stack" class="pt-12 pb-16 md:pb-24 border-t border-hairline">
+            <h2 class="section-label mb-8">Stack</h2>
+
+            <dl class="divide-y divide-hairline border-t border-b border-hairline reveal-item">
+                <div class="py-3.5 grid grid-cols-1 sm:grid-cols-[190px_1fr] gap-1 sm:gap-6">
+                    <dt class="text-sm font-medium text-ink">Languages &amp; UI</dt>
+                    <dd class="text-sm text-ink-muted leading-relaxed">
+                        Kotlin, Java, Kotlin Multiplatform, Android SDK, Jetpack Compose, Compose Multiplatform, Swift, SwiftUI, Coroutines, Flow, StateFlow
+                    </dd>
+                </div>
+                <div class="py-3.5 grid grid-cols-1 sm:grid-cols-[190px_1fr] gap-1 sm:gap-6">
+                    <dt class="text-sm font-medium text-ink">Architecture</dt>
+                    <dd class="text-sm text-ink-muted leading-relaxed">
+                        Clean Architecture, Modular Architecture (30+ modules), GoF Design Patterns, MVVM, MVI, Repository Pattern, Hilt, Koin, Navigation 3, XML / View System, Fragments
+                    </dd>
+                </div>
+                <div class="py-3.5 grid grid-cols-1 sm:grid-cols-[190px_1fr] gap-1 sm:gap-6">
+                    <dt class="text-sm font-medium text-ink">Data &amp; Networking</dt>
+                    <dd class="text-sm text-ink-muted leading-relaxed">
+                        Room, DataStore, WorkManager, Ktor, Kotlinx Serialization, Retrofit, REST, Supabase, Firebase, SQLite, Protobuf, JWT
+                    </dd>
+                </div>
+                <div class="py-3.5 grid grid-cols-1 sm:grid-cols-[190px_1fr] gap-1 sm:gap-6">
+                    <dt class="text-sm font-medium text-ink">Testing &amp; Quality</dt>
+                    <dd class="text-sm text-ink-muted leading-relaxed">
+                        JUnit, Mockito, Mokkery, Compose UI Testing, Screenshot Testing, Maestro, Espresso, TDD
+                    </dd>
+                </div>
+                <div class="py-3.5 grid grid-cols-1 sm:grid-cols-[190px_1fr] gap-1 sm:gap-6">
+                    <dt class="text-sm font-medium text-ink">Build &amp; DevOps</dt>
+                    <dd class="text-sm text-ink-muted leading-relaxed">
+                        Git, GitHub, GitHub Actions, CI/CD, Gradle, Gradle Version Catalogs, ProGuard / R8, Play Console, Benchmarking
+                    </dd>
+                </div>
+                <div class="py-3.5 grid grid-cols-1 sm:grid-cols-[190px_1fr] gap-1 sm:gap-6">
+                    <dt class="text-sm font-medium text-ink">Security &amp; Perf</dt>
+                    <dd class="text-sm text-ink-muted leading-relaxed">
+                        Google Tink, Encrypted DataStore, Firebase Crashlytics, Memory Optimization, App Startup Optimization, Performance Profiling
+                    </dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- ──────────── BACKGROUND & ABOUT ──────────── -->
+        <section id="about" class="pt-12 pb-16 md:pb-24 border-t border-hairline">
+            <h2 class="section-label mb-8">Background</h2>
+
+            <div class="space-y-10 reveal-item">
+
+                <!-- Education -->
+                <div class="grid grid-cols-1 sm:grid-cols-[165px_1fr] gap-2 sm:gap-8">
+                    <div class="font-mono text-xs text-ink-subtle pt-0.5">2019 – 2023</div>
+                    <div>
+                        <h3 class="text-base font-medium text-ink">B.Sc. in Computer Science</h3>
+                        <p class="text-sm text-ink-muted mt-1">
+                            Faculty of Science, Benha University · Benha, Egypt · GPA 3.24/4.0
+                        </p>
+                        <p class="text-sm text-ink-subtle mt-2">
+                            Graduation project: Diabetes risk prediction with Random Forest (0.94 AUC) and ONNX deployment.
+                        </p>
+                    </div>
                 </div>
 
+                <!-- Certifications -->
+                <div class="grid grid-cols-1 sm:grid-cols-[165px_1fr] gap-2 sm:gap-8">
+                    <div class="font-mono text-xs text-ink-subtle pt-0.5">Certifications</div>
+                    <ul class="divide-y divide-hairline border-t border-b border-hairline">
+                        <li class="py-2.5 flex items-baseline justify-between gap-4 text-sm">
+                            <span class="text-ink-muted"><span class="text-ink">Building Industry-Level Compose Multiplatform Apps</span> · PL-Coding</span>
+                            <span class="font-mono text-xs text-ink-subtle flex-shrink-0">2026</span>
+                        </li>
+                        <li class="py-2.5 flex items-baseline justify-between gap-4 text-sm">
+                            <span class="text-ink-muted"><span class="text-ink">Android Developer Track</span> · Digital Egypt Builders Initiative (DEBI)</span>
+                            <span class="font-mono text-xs text-ink-subtle flex-shrink-0">2025</span>
+                        </li>
+                        <li class="py-2.5 flex items-baseline justify-between gap-4 text-sm">
+                            <span class="text-ink-muted"><span class="text-ink">Android Application Developer Track</span> · ITI</span>
+                            <span class="font-mono text-xs text-ink-subtle flex-shrink-0">2023</span>
+                        </li>
+                        <li class="py-2.5 flex items-baseline justify-between gap-4 text-sm">
+                            <span class="text-ink-muted"><span class="text-ink">Advanced Android Nanodegree</span> · Udacity &amp; FWD</span>
+                            <span class="font-mono text-xs text-ink-subtle flex-shrink-0">2022</span>
+                        </li>
+                        <li class="py-2.5 flex items-baseline justify-between gap-4 text-sm">
+                            <span class="text-ink-muted"><span class="text-ink">Machine Learning Specialization</span> · DeepLearning.AI / Coursera</span>
+                            <span class="font-mono text-xs text-ink-subtle flex-shrink-0">2022</span>
+                        </li>
+                        <li class="py-2.5 flex items-baseline justify-between gap-4 text-sm">
+                            <span class="text-ink-muted"><span class="text-ink">CS50: Computer Science</span> · Harvard University</span>
+                            <span class="font-mono text-xs text-ink-subtle flex-shrink-0">2021</span>
+                        </li>
+                        <li class="py-2.5 flex items-baseline justify-between gap-4 text-sm">
+                            <span class="text-ink-muted"><span class="text-ink">Algorithmic Toolbox</span> · Coursera</span>
+                            <span class="font-mono text-xs text-ink-subtle flex-shrink-0">2021</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Off the clock -->
+                <div class="grid grid-cols-1 sm:grid-cols-[165px_1fr] gap-2 sm:gap-8">
+                    <div class="font-mono text-xs text-ink-subtle pt-0.5">Off the clock</div>
+                    <p class="text-[15px] text-ink-muted leading-relaxed">
+                        Away from Android Studio, I'm usually out for a run, playing five-a-side football on the left wing,
+                        or chasing high scores in video games.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ──────────── QUIET SIGN-OFF ──────────── -->
+        <section id="contact" class="pt-12 pb-16 border-t border-hairline reveal-item">
+            <h2 class="text-2xl font-semibold tracking-[-0.02em] text-ink mb-3">Say hello</h2>
+            <p class="text-[15px] text-ink-muted leading-relaxed max-w-[52ch] mb-6">
+                If you're building something interesting with Android or Kotlin Multiplatform—or just want to talk
+                architecture—drop me an email.
+            </p>
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
+                <button type="button" class="prose-link bg-transparent border-0 p-0 cursor-pointer font-mono"
+                    data-copy-email="mohelmy.eng@gmail.com">
+                    <span data-copy-label>mohelmy.eng@gmail.com</span>
+                </button>
+                <a href="mailto:mohelmy.eng@gmail.com" class="prose-link">Send email ↗</a>
+                <a href="assets/Mohamed_Helmy_Resume.pdf" download class="prose-link">Download CV</a>
+                <a href="https://github.com/Helmy2" target="_blank" rel="noopener noreferrer" class="prose-link">GitHub ↗</a>
+                <a href="https://www.linkedin.com/in/mo-helmy" target="_blank" rel="noopener noreferrer" class="prose-link">LinkedIn ↗</a>
             </div>
         </section>
 
     </main>
 
     <!-- ═══════════════════ FOOTER ═══════════════════ -->
-    <footer class="border-t-2 border-line py-8 text-center">
-        <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-4 font-pixel text-[10px] text-ink-muted">
-            <span>© 2026 MOHAMED HELMY — GAME OVER? <span class="text-secondary">CONTINUE</span></span>
-            <div class="flex gap-6">
-                <a href="https://github.com/helmy2" target="_blank" rel="noopener" class="hover:text-secondary transition-colors">GITHUB</a>
-                <a href="https://linkedin.com/in/mo-helmy" target="_blank" rel="noopener" class="hover:text-secondary transition-colors">LINKEDIN</a>
-                <a href="assets/Mohamed_Helmy_Resume.pdf" download class="hover:text-secondary transition-colors">RESUME</a>
+    <footer class="max-w-container mx-auto px-5 sm:px-6 border-t border-hairline py-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-ink-subtle">
+            <p class="font-serif italic text-sm text-ink-muted">
+                "The function of good software is to make the complex appear simple." — Grady Booch
+            </p>
+            <div class="flex items-center gap-4 flex-shrink-0">
+                <span>© 2026 Mohamed Helmy</span>
+                <button type="button" data-open-cmdk
+                    class="hidden sm:inline-flex items-center gap-1.5 bg-transparent border-0 p-0 text-xs text-ink-subtle hover:text-ink cursor-pointer">
+                    <kbd class="kbd-cap">⌘K</kbd>
+                </button>
             </div>
         </div>
     </footer>
 
-    <!-- ═══════════════════ SCROLL-TO-TOP ═══════════════════ -->
-    <button id="scroll-top" class="pixel-corners-sm font-pixel text-[9px]" aria-label="Scroll to top">▲<br>TOP</button>
+    <!-- ═══════════════════ COMMAND PALETTE (⌘K) ═══════════════════ -->
+    <div id="cmdk-modal" class="cmdk-overlay hidden no-print" role="dialog" aria-modal="true" aria-labelledby="cmdk-title">
+        <div class="cmdk-dialog">
+            <h2 id="cmdk-title" class="sr-only">Command Menu</h2>
+            <div class="flex items-center border-b border-hairline px-3">
+                <svg class="w-4 h-4 text-ink-subtle flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="M21 21l-4.3-4.3" stroke-linecap="round" />
+                </svg>
+                <input id="cmdk-input" type="text" class="cmdk-input" placeholder="Jump to section or run an action..."
+                    autocomplete="off" spellcheck="false" aria-label="Search commands">
+                <kbd class="kbd-cap flex-shrink-0">Esc</kbd>
+            </div>
+            <div id="cmdk-list" class="cmdk-list" role="listbox" aria-label="Commands"></div>
+            <div class="px-4 py-2.5 border-t border-hairline flex items-center justify-between text-[11px] text-ink-subtle font-mono">
+                <span>↑↓ Navigate · ↵ Select</span>
+                <span>Esc Close</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════ TOAST REGION ═══════════════════ -->
+    <div id="toast-region" class="toast-container no-print" aria-live="polite" aria-atomic="true"></div>
 
     <!-- ═══════════════════ MAIN JS ═══════════════════ -->
-    <script src="js/main.js?v=1.2"></script>
+    <script src="js/main.js?v=4.0"></script>
 
 </body>
 
